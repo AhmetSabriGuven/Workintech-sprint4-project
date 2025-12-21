@@ -18,7 +18,7 @@
 
 body {
   font-family: 'Barlow', sans-serif;
-  background-color: var(--bej); 
+  background-color: var(--bej);
   color: var(--koyu-gri);
   margin: 0;
 }
@@ -98,7 +98,7 @@ body {
 
 .hero-btn:hover {
   background-color: var(--sari);
-  transform: translate(-50%, -50%) scale(1.05); 
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
 .hero-pizza-img {
@@ -152,8 +152,8 @@ body {
   overflow: hidden;
 }
 
-.banner:first-child { 
-  grid-row: span 2; 
+.banner:first-child {
+  grid-row: span 2;
 }
 
 .banner img {
@@ -211,21 +211,21 @@ body {
   color: var(--koyu-gri);
 }
 
-.low-banner-grid i { 
-  font-family: 'Satisfy', cursive; 
-  color: var(--kirmizi); 
+.low-banner-grid i {
+  font-family: 'Satisfy', cursive;
+  color: var(--kirmizi);
   font-size: 1.4rem;
-  text-align: center; 
+  text-align: center;
   display: flex;
   justify-content: center;
 }
 
-.low-banner-grid h2 { 
-  font-size: 2rem; 
+.low-banner-grid h2 {
+  font-size: 2rem;
   color: var(--koyu-gri);
   width: device-width;
   text-align: center;
- }
+}
 
 /* MENÜ VE KARTLAR */
 .category-menu {
@@ -262,7 +262,7 @@ body {
   letter-spacing: 0%;
   vertical-align: middle;
 
-  
+
   display: flex;
   justify-content: left;
 }
@@ -356,7 +356,9 @@ body {
 .footer-bottom p {
   text-align: center;
 }
+
 /* BUTONLAR */
+
 button {
   color: var(--kirmizi);
   border-radius: 20px;
@@ -377,42 +379,42 @@ button:hover {
 /* MOBİL */
 @media (max-width: 768px) {
 
-  /* =========================
-     GENEL
-     ========================= */
+  /* GENEL */
   body {
-    overflow-x: hidden;
     margin: 0;
+    overflow-x: hidden;
   }
 
   .main-content {
     max-width: 100%;
-    padding: 1rem 0.75rem; /* yan boşlukları azalt */
+    padding: 1rem;
   }
 
-  /* =========================
-     HEADER – ÜST KIRMIZI BOŞLUK FIX
-     ========================= */
+  /* HEADER */
+  .hero-subtitle {
+    display: none !important;
+  }
+
   .hero-section {
     height: 100vh;
     min-height: 100vh;
-    padding-top: 0;          /* fazladan kırmızıyı öldürür */
-    margin-top: 0;
+    margin: 0;
+    padding: 0;
     position: relative;
     overflow: hidden;
   }
 
   .hero-container {
-    position: absolute;
+    position: static;
     inset: 0;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center; /* dikey ortalama */
-    text-align: center;
-    gap: 0.75rem;            /* boşlukları sıkılaştır */
+    justify-content: center;
+    gap: 0.75rem;
     padding: 1rem;
+    text-align: center;
   }
 
   .hero-logo,
@@ -425,8 +427,16 @@ button:hover {
   }
 
   .hero-title {
-    font-size: 40px;
-    line-height: 1.15;
+    font-family: Roboto Condensed;
+    font-weight: 300;
+    font-style: Light;
+    font-size: 86px;
+    line-height: 92px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+
   }
 
   .hero-pizza-img {
@@ -438,51 +448,88 @@ button:hover {
     z-index: 1;
   }
 
-  /* =========================
-     NAVBAR
-     ========================= */
+  /* NAVBAR */
   .navbar nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    padding: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 1rem;
   }
 
   .navbar a {
-    font-size: 13px;
-    justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    background-color: var(--beyaz);
+    border-radius: 50px;
+    white-space: nowrap;
   }
 
-  /* =========================
-     BANNER GRID – SCALE FIX
-     ========================= */
+  .navbar a img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  /* BANNER GRID */
   .banner-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
     width: 100%;
-    margin: 1.5rem 0;
+    margin: 2rem 0;
   }
 
   .banner {
     width: 100%;
-    border-radius: 12px;
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+    position: relative;
     overflow: hidden;
+    border-radius: 12px;
   }
 
   .banner img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;      /* scale sorunu burada çözülüyor */
+    height: 100%;
     object-fit: cover;
   }
 
   .banner div {
-    max-width: 85%;    /* yazıların butonları itmesini engeller */
+    max-width: 85%;
   }
 
-  /* =========================
-     CATEGORY MENU – ANA TASARIM GİBİ (KALIN)
-     ========================= */
+  /* İLK BANNER – BUTON + YAZI FIX */
+  .banner:first-child .kart-1 {
+    top: 0px;
+    left: 20px;
+  }
+
+  .banner:first-child .kart-1 h1 {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .banner:first-child .kart-1 p {
+    font-size: 16px;
+    margin: 0.5rem 0;
+  }
+
+  .banner:first-child .kart-1 button {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.7rem 1.5rem;
+    font-size: 14px;
+    border-radius: 50px;
+  }
+
+  /*   CATEGORY MENU  */
   .category-menu {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -492,11 +539,11 @@ button:hover {
 
   .category-menu-button {
     width: 100%;
-    padding: 0.9rem 0.75rem;   /* inceliği giderir */
+    padding: 0.9rem 0.75rem;
     font-size: 14px;
     font-weight: 600;
     background-color: var(--beyaz);
-    border-radius: 50px;       /* desktop hissi */
+    border-radius: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -507,12 +554,9 @@ button:hover {
   .category-menu-button img {
     width: 22px;
     height: 22px;
-    flex-shrink: 0;
   }
 
-  /* =========================
-     MENU CARDS – TAŞMA YOK
-     ========================= */
+  /* MENU CARDS */
   .menu-cards {
     display: grid;
     grid-template-columns: 1fr;
@@ -530,9 +574,7 @@ button:hover {
     display: block;
   }
 
-  /* =========================
-     FOOTER
-     ========================= */
+  /* FOOTER */
   .site-footer {
     flex-direction: column;
     padding: 3rem 1rem;
